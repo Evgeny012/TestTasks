@@ -52,6 +52,24 @@ npm run dev
    - `GET http://localhost:4000/tasks/<id>`
    - `GET http://localhost:4000/events` (в браузере / через curl будет «стрим»)
 
+## Демо на GitHub Pages
+
+Frontend можно опубликовать на GitHub Pages (удобно для рекрутера).
+
+Важно: GitHub Pages — это **только статический хостинг**. Mock сервер (`server/`) там не запустится.
+Поэтому:
+- либо рекрутер запускает `server` локально и открывает Pages (тогда в браузере будут CORS‑ограничения),
+- либо вы отдельно деплоите mock сервер на любой PaaS (Render/Fly.io/Railway), и задаёте `VITE_API_BASE_URL` на этот URL.
+
+В репозитории уже добавлен workflow `deploy-pages.yml`:
+- пуш в `main` автоматически собирает `web` и публикует в GitHub Pages
+- роутинг сделан через **HashRouter**, чтобы SPA корректно работало на Pages
+
+Как включить Pages:
+1) GitHub → **Settings** → **Pages**
+2) Source: **GitHub Actions**
+3) Сделать push в `main` и дождаться зелёного workflow
+
 ## Как это устроено (очень коротко)
 
 - **Initial load**: `web` делает `GET /api/tasks` через Axios + TanStack Query.
